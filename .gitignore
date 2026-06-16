@@ -1,0 +1,16 @@
+# Local config with real credentials — never commit this
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store

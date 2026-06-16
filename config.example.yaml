@@ -1,0 +1,31 @@
+# Atlan connection
+atlan:
+  base_url: "https://YOUR_TENANT.atlan.com"   # e.g. https://acme.atlan.com
+  api_key: "YOUR_ATLAN_API_KEY"               # Atlan personal or service-account API token
+
+# BigQuery source — connection, database (GCP project), and schema (dataset) to scan
+bigquery:
+  connection_qualified_name: "default/bigquery/EPOCH_TIMESTAMP"  # copy from Atlan connection details
+  database: "YOUR_GCP_PROJECT_ID"   # GCP project that contains the dataset
+  schema: "YOUR_BQ_DATASET_NAME"    # BigQuery dataset (schema) to scan for DQ rules
+
+# Propagation behaviour
+propagation:
+  # Power BI asset types to receive DQ signals — remove either line to skip that type
+  target_asset_types:
+    - PowerBIReport
+    - PowerBIDataset
+  # Maximum lineage hops to traverse when searching downstream for Power BI assets
+  lineage_depth: 10
+
+# Custom metadata written to PowerBIReport assets
+# Adjust group / property to match the custom metadata set configured in your Atlan tenant.
+# NOTE: some tenants append a trailing colon to the property display name (e.g. "Health Status:")
+custom_metadata:
+  group: "Health Indicator"
+  property: "Health Status"
+  health_status_map:
+    Healthy:   "Healthy"
+    Degraded:  "Degraded"
+    Unhealthy: "Unhealthy"
+    Unknown:   "Unknown"
